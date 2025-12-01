@@ -1,0 +1,24 @@
+# Sentinel Lite Configuration
+
+# Whitelist file
+whitelist_file: config/whitelist.txt
+
+# Brute-force detection settings
+brute_force:
+  threshold: 5              # Number of failed attempts to trigger
+  time_window: "5m"         # Time window (e.g., 5m, 1h, 2d)
+
+# Probing detection settings
+probing:
+  threshold: 10             # Number of unique paths
+  not_found_threshold: 5    # Number of 404s to trigger
+
+# Rare user agent detection settings
+rare_user_agent:
+  min_occurrence: 2         # Minimum occurrences to not be rare
+  rare_threshold: 0.01      # Percentage threshold (0.01 = 1%)
+
+# Report settings
+report:
+  default_format: jsonl     # Default output format (jsonl, csv, html)
+  output_dir: reports       # Default output directory

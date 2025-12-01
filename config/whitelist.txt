@@ -1,0 +1,12 @@
+# Whitelist - IPs to exclude from threat detection
+# One IP per line, lines starting with # are comments
+
+# Internal networks
+127.0.0.1
+192.168.1.1
+
+# Office IPs
+# 203.0.113.10
+
+# Known monitoring services
+# 198.51.100.50
