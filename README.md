@@ -1,32 +1,60 @@
-# Sentinel Lite
+# Sentinel-Lite
 
-A lightweight log monitoring and threat detection tool for analyzing web server and authentication logs.
+**Sentinel-Lite** is a lightweight log-analysis and intrusion-detection tool designed for developers, sysadmins, and security students.  
+It processes authentication and access logs, detects suspicious activity (brute-force attacks, probing, rare user agents), and produces structured reports (JSONL, CSV, or HTML).
+
+---
 
 ## Features
 
-- **Log Parsing**: Support for nginx access logs and auth logs
-- **Threat Detection**:
-  - Brute-force attack detection
-  - Port scanning/probing detection
-  - Rare user agent detection
-- **Reporting**: Generate reports in JSONL, CSV, and HTML formats
-- **Actions**: Automated IP blocking scripts
+### 🔍 Log Parsing
+- Supports **auth logs** and **Nginx/Apache access logs**
+- gzip (`.gz`) handling
+- Timestamps, IP extraction, user agent parsing
+
+### 🚨 Detection Modules
+- **Brute-force login attempts**
+- **Repeated probing** from the same IP
+- **Rare / suspicious User-Agents**
+- Simple anomaly scoring
+
+### 📊 Reporting
+- Structured output in:
+  - **JSONL**
+  - **CSV**
+  - **HTML summary**
+- Saves reports to the `reports/` directory
+
+### ⚙️ Configuration
+- YAML config file at `config/config.yaml`
+- IP whitelist at `config/whitelist.txt`
+
+---
+
+## Project Structure
+
+```
+sentinel-lite/
+├─ sentinel/          # Core modules
+├─ config/           # Configuration files
+├─ actions/          # Action scripts
+├─ data/             # Sample log files
+├─ reports/          # Generated reports
+└─ tests/            # Unit tests
+```
 
 ## Installation
 
 ```bash
+git clone https://github.com/yourusername/sentinel-lite.git
+cd sentinel-lite
+python3 -m venv venv
+source venv/bin/activate     # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## Configuration
-
-Edit `config/config.yaml` to customize:
-- Detection thresholds
-- Time windows
-- Report formats
-- Whitelist IPs
-
 ## Usage
+
 
 Basic usage:
 ```bash
@@ -64,17 +92,6 @@ Identifies port scanning or service probing by detecting requests to non-existen
 ### Rare User Agent Detection
 Flags suspicious or uncommon user agents that may indicate automated attacks.
 
-## Project Structure
-
-```
-sentinel-lite/
-├─ sentinel/          # Core modules
-├─ config/           # Configuration files
-├─ actions/          # Action scripts
-├─ data/             # Sample log files
-├─ reports/          # Generated reports
-└─ tests/            # Unit tests
-```
 
 ## License
 
